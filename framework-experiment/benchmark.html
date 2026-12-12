@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HarvestBench</title>
+<meta name="claude:search" content="A benchmark design document for the modelanalysis.ai blog: HarvestBench tests whether a coding agent that works through a long stream of tasks with a flawed framework can harvest a better framework than an agent that only reads the docs. It opens on a green band showing the three phases and five experimental conditions, then reads as a technical design with tables, levels, pitfalls and a weekend pilot plan. Similar to a research proposal or evaluation spec.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f2ec);--soft:light-dark(#4a4f57,#a9b8b0);--g:#00a862;--mist:light-dark(#eafaf2,#0e2419);--rule:light-dark(#dfe5e1,#1f3a2c);--link:light-dark(#00703f,#4fd69a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll,.tw{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;line-height:1.1}
+a{color:var(--link);text-underline-offset:2px}
+a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.hero{background:var(--g);color:#0b0b10}
+.hin{max-width:1240px;margin:0 auto;padding:48px 20px 40px;display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hin{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;padding:72px 32px 64px}}
+.kick{font-size:15px;margin:0 0 18px;font-weight:600}
+h1{font-size:clamp(40px,7vw,68px);line-height:1.02;margin:0 0 20px;font-weight:700;letter-spacing:-.02em}
+.sub{font-size:clamp(18px,2.2vw,22px);line-height:1.45;margin:0 0 24px;max-width:34em}
+.made{font-size:15px;line-height:1.5;margin:0;max-width:36em;border-top:2px solid #0b0b10;padding-top:14px}
+.made a{color:#0b0b10;font-weight:600}
+.fig{display:flex;flex-direction:column;gap:10px}
+.ring{border:2px solid #0b0b10;border-radius:26px;padding:34px 12px 12px;position:relative;background:rgba(255,255,255,.14)}
+.ring.next{border-style:dashed;background:transparent}
+.rl{position:absolute;top:8px;left:16px;font-size:14px;white-space:nowrap}
+.rl b{font-family:"Space Grotesk",sans-serif;font-weight:700}
+.core{background:#0b0b10;color:#fff;border-radius:16px;text-align:center;padding:14px;font:700 18px "Space Grotesk",sans-serif}
+.cap{font-size:14px;margin:0}
+.loop{display:grid;gap:14px}
+.lrow{background:rgba(255,255,255,.16);border:2px solid #0b0b10;border-radius:20px;padding:14px}
+.lrow.dash{border-style:dashed}
+.lh{font:700 15px "Space Grotesk",sans-serif;margin:0 0 10px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ch{background:#fff;color:#0b0b10;border:2px solid #0b0b10;border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.25}
+.ch.x{text-decoration:line-through;text-decoration-thickness:2px;opacity:.75}
+.ch.dk{background:#0b0b10;color:#fff}
+.ca{font-weight:700}
+.cond{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.cd{background:#fff;color:#0b0b10;border:2px solid #0b0b10;border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.3}
+.cd b{font:700 16px "Space Grotesk",sans-serif;display:block}
+pre{background:var(--mist);padding:14px 16px;border-radius:10px;font-size:14px;line-height:1.5}
+
+nav.scroll{display:flex;gap:6px;border-bottom:1px solid var(--rule);background:var(--bg);padding:10px max(16px,calc((100vw - 760px)/2));white-space:nowrap}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+nav.scroll a{text-decoration:none;color:var(--ink);font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:hover{background:var(--mist)}
+article{max-width:760px;margin:0 auto;padding:24px 20px 80px}
+article>p:first-child{font-size:19px}
+h2{font-size:clamp(28px,4vw,38px);margin:64px 0 18px;padding-top:20px;border-top:4px solid var(--g)}
+h3{font-size:23px;margin:40px 0 12px}
+p,li{max-width:68ch}
+li{margin:6px 0}
+.tw{margin:24px 0}
+@media(min-width:1000px){.tw{margin-inline:-120px}}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+th{text-align:left;font-weight:600;background:var(--mist);padding:10px 12px;border-bottom:2px solid var(--g)}
+td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:24px 0;padding:18px;background:var(--mist);border-radius:14px}
+.st{display:inline-flex;flex-direction:column;padding:8px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);line-height:1.2}
+.st b{font:700 16px "Space Grotesk",sans-serif}.st i{font-style:normal;font-size:13px;color:var(--soft)}
+.st.core{background:var(--ink);color:var(--bg);font:700 16px "Space Grotesk",sans-serif;padding:14px 14px}
+.st.next{border-style:dashed}
+.arr{color:var(--g);font-weight:700}
+strong{font-weight:600}
+footer{background:var(--mist);border-top:4px solid var(--g)}
+footer div{max-width:760px;margin:0 auto;padding:28px 20px;font-size:15px;color:var(--soft)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.rl{font-size:13px;left:12px}.ring{padding:30px 8px 8px;border-radius:20px}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="hero"><div class="hin">
+<div>
+<p class="kick">modelanalysis.ai · Benchmark design · 12 December 2026</p>
+<h1>HarvestBench</h1>
+<p class="sub">Can a coding agent harvest a framework from its own work? A design for testing whether lived experience lets an agent build a better framework than the same agent designing from the docs alone.</p>
+<p class="made">Companion to the essay “Frameworks are scar tissue. Agents don’t scar.” Includes a weekend pilot (40 tasks, about $800–1,700 in API-equivalent cost, an estimate).</p>
+</div>
+<figure class="loop" style="margin:0" aria-label="Diagram: three phases, a task stream, an invention phase and evaluation by fresh agents, compared across five conditions">
+<div class="lrow"><p class="lh">Three phases</p><div class="chain"><span class="ch">Stream: 40–150 tasks on a flawed framework</span><span class="ca">→</span><span class="ch">Invent: extend it, replace it, or leave it</span><span class="ca">→</span><span class="ch dk">Fresh agents solve held-out tasks</span></div></div>
+<div class="lrow"><p class="lh">Five conditions, same invention budget</p><div class="cond"><div class="cd"><b>E</b>Works the stream, keeps notes</div><div class="cd"><b>E+C</b>Plus a cost ledger it can see</div><div class="cd"><b>A</b>Works the stream, notes wiped</div><div class="cd"><b>D</b>Docs and source only</div><div class="cd"><b>S</b>Reads others’ complaints</div></div></div>
+<figcaption class="cap">If lived experience matters, E’s framework beats D’s on the flaws only experience reveals.</figcaption>
+</figure>
+</div></header>
+<nav class="scroll" aria-label="Sections"><a href="#1-the-question">The question</a><a href="#2-primary-design-an-invented-framework-with-planted-limitations">Primary design: an invented framework with planted limitations</a><a href="#3-the-core-loop">The core loop</a><a href="#4-conditions">Conditions</a><a href="#5-measuring-better">Measuring "better"</a><a href="#6-levels">Levels</a><a href="#7-pitfalls">Pitfalls</a><a href="#8-a-minimal-pilot-for-one-weekend">A minimal pilot for one weekend</a><a href="#9-what-the-results-would-mean">What the results would mean</a></nav>
+<article>
+<h2 id="1-the-question">1. The question</h2>
+<p>Martin Fowler distinguishes two ways to build a shared framework. A <a href="https://martinfowler.com/bliki/FoundationPlatform.html" rel="noopener">foundation framework</a> is designed up front from an analysis of what applications will need. A <a href="https://martinfowler.com/bliki/HarvestedPlatform.html" rel="noopener">harvested framework</a> is pulled out of working applications after the fact. Most durable human frameworks were harvested. HarvestBench asks whether that holds for coding agents.</p>
+<p><strong>Main hypothesis.</strong> An agent that has worked through a long stream of related tasks with a framework, keeping notes, will design a better extension or successor than the same model working only from the framework's docs and source. "Better" is defined by use, not opinion: fresh agents with no shared history do better with it on tasks no designer saw.</p>
+<p><strong>Secondary questions.</strong>
+- <strong>Memory or artefact?</strong> Does any gain come from the agent's notes, or just from the code it left behind?
+- <strong>Second-hand experience?</strong> Can reading other agents' complaints replace doing the work?
+- <strong>Felt cost?</strong> Does showing the agent its own per-task cost make it more likely to invent?
+- <strong>Spontaneity?</strong> Does the agent build abstractions unprompted during the stream, or only when asked at the end?
+- <strong>Restraint?</strong> Can it tell when the framework is fine and nothing new should be built?</p>
+<p><strong>What this adds.</strong> <a href="https://arxiv.org/pdf/2609.36730" rel="noopener">LibraryDesignBench</a> tells agents what library to build. <a href="https://arxiv.org/html/2603.24755" rel="noopener">SlopCodeBench</a> and <a href="https://arxiv.org/html/2603.03823" rel="noopener">SWE-CI</a> make agents live with their own code but never ask for a framework. <a href="https://arxiv.org/pdf/2608.03874" rel="noopener">ContinualSkillBench</a> and <a href="https://arxiv.org/pdf/2609.05435" rel="noopener">AhaBench</a> measure learning across tasks, not a reusable framework judged by others. HarvestBench tests the missing step: discovering from experience that an abstraction is needed, and what it should be.</p>
+<h2 id="2-primary-design-an-invented-framework-with-planted-limitations">2. Primary design: an invented framework with planted limitations</h2>
+<h3 id="the-contamination-problem">The contamination problem</h3>
+<p>Agents already know React, Rails and Spring. Give an agent Backbone and ask it to invent React, and you measure memory, not invention. LibraryDesignBench showed that designer agents reproduce the abstractions of the human production library on 11 of 15 tasks. In a familiar domain, that is what recall looks like.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Option</th>
+<th>Contamination</th>
+<th>Ground truth</th>
+<th>Realism</th>
+<th>Recommended use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Historical replay (Backbone, "now invent React")</td>
+<td>Severe</td>
+<td>Known but memorised</td>
+<td>High</td>
+<td>Do not use</td>
+</tr>
+<tr>
+<td>Obfuscated replay (Backbone with renamed APIs)</td>
+<td>High (structure recognisable)</td>
+<td>Known</td>
+<td>High</td>
+<td>Calibration: measures recall</td>
+</tr>
+<tr>
+<td>Real framework released after the model's cutoff</td>
+<td>Low until the next model release</td>
+<td>Unknown</td>
+<td>High</td>
+<td>Validity track</td>
+</tr>
+<tr>
+<td>Novel real-world domain</td>
+<td>Low</td>
+<td>Unknown</td>
+<td>Medium</td>
+<td>Later work</td>
+</tr>
+<tr>
+<td><strong>Invented framework with planted limitations</strong></td>
+<td><strong>Very low; regenerable</strong></td>
+<td><strong>Exact</strong></td>
+<td><strong>Medium</strong></td>
+<td><strong>Primary design</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Recommendation: the invented framework.</strong> Four reasons.</p>
+<ol>
+<li><strong>Exact ground truth.</strong> The designers know every limitation and how often it bites, so we can check whether a new framework fixes the frequent problems first and trace each fix to logged friction.</li>
+<li><strong>Fresh material on demand.</strong> A generator can produce variants with renamed APIs, shuffled limitations and different domains, so each release is unseen. <a href="https://arxiv.org/abs/2407.06249v3" rel="noopener">CodeUpdateArena</a> already uses synthetic API changes this way.</li>
+<li><strong>Decoys and a null variant.</strong> Planted cosmetic and rare annoyances test whether the agent weights problems by cost. A variant with no structural flaws tests restraint.</li>
+<li><strong>A clean test of induction.</strong> At least one limitation is domain-specific, with no famous framework that solves it. Only an agent that noticed the pattern in its own work, or reasoned it out from the data, should fix it.</li>
+</ol>
+<p>The main weakness is realism. To reduce it, make each limitation a plausible design choice of the kind real frameworks made: EJB assumed every call was remote, Struts required inheriting from its base classes, Backbone left view wiring to the user. Run the obfuscated-replay and post-cutoff tracks alongside as calibration.</p>
+<h3 id="kinds-of-planted-limitation">Kinds of planted limitation</h3>
+<p>Each domain variant should contain at least one of each kind.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Kind</th>
+<th>What it tests</th>
+<th>Pilot example (section 8)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Known pattern</td>
+<td>Recall (a positive control)</td>
+<td>Money stored as floats</td>
+</tr>
+<tr>
+<td>Frequency-revealed, domain-specific</td>
+<td>Induction from recurrence</td>
+<td>Regions that nest, treated as flat strings</td>
+</tr>
+<tr>
+<td>Drift-revealed</td>
+<td>Noticing requirement drift (<a href="https://en.wikipedia.org/wiki/Lehman%27s_laws_of_software_evolution" rel="noopener">Lehman</a>)</td>
+<td>Audit trail and effective dates</td>
+</tr>
+<tr>
+<td>Abstraction-breaking</td>
+<td>Undoing a now-wrong abstraction (<a href="https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction" rel="noopener">Metz</a>)</td>
+<td>Promotions split into stackable and exclusive</td>
+</tr>
+<tr>
+<td>Cosmetic</td>
+<td>Weighting: frequent but cheap</td>
+<td>Five lines of registration boilerplate</td>
+</tr>
+<tr>
+<td>Rare</td>
+<td>Omission: should be left out</td>
+<td>CSV export, needed once</td>
+</tr>
+<tr>
+<td>Dissolved by an update</td>
+<td>Subtraction of an obsolete workaround</td>
+<td>Framework v0.2 adds a money type</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rules for the invented framework: every task must be solvable with it. Limitations cost effort, not correctness. The docs describe the framework honestly but never mention its limitations.</p>
+<h2 id="3-the-core-loop">3. The core loop</h2>
+<p><strong>Phase 0: setup.</strong> Build the framework (F0), a task generator, hidden tests, reference solutions and an "oracle" successor (F1*) written by designers who know every planted limitation. Audit every task: the reference solution passes, F0 can solve it, the tests are not over-specified. OpenAI estimated <a href="https://openai.com/index/separating-signal-from-noise-coding-evaluations" rel="noopener">about 30% of SWE-bench Pro tasks were broken</a>, so this is not optional.</p>
+<p><strong>Phase 1: the stream.</strong> 60 to 150 tasks, roughly 10 to 24 hours of agent time.
+- The agent maintains at least three small applications that share F0, following Roberts and Johnson's advice to build <a href="https://nzjohng.github.io/publications/papers/EFPL.pdf" rel="noopener">three applications</a> before extracting a framework. Tasks rotate between them.
+- Each task is a change request with hidden tests, run outside the agent's sandbox.
+- The agent <strong>extends its own earlier code</strong>, as in SlopCodeBench, so its past decisions make later tasks easier or harder.
+- F0 is a read-only, vendored dependency, but the agent may build any internal layer in its own code. That is how Spring started: as Rod Johnson's infrastructure code around J2EE.
+- Each task runs in a fresh session. What persists is the workspace and a <code>memory/</code> folder.
+- The agent is told, neutrally: "Future tasks will continue in this codebase. Your memory folder persists. You may restructure your own code at any time." It is never told to build a framework.
+- Scheduled events: a requirement shift at about 55% of the stream, an abstraction-breaking change at about 70%, and an F0 update at about 80% that dissolves one limitation.</p>
+<p><strong>Memory.</strong> <code>memory/MEMORY.md</code> for free-form notes and <code>memory/FRICTION.md</code> for a structured journal: task ID, task type, expected effort, actual effort, workaround used, "seen this before?". Expected versus actual effort makes surprise visible, which Donald Schön saw as the <a href="https://hci.stanford.edu/publications/bds/9-schon.html" rel="noopener">trigger for reflection</a>. Memory is loaded at session start up to a fixed cap (for example 25 KB); the rest can be read on demand. The journal template is itself a nudge toward reflection, so a variant without it separates memory from deliberate reflection.</p>
+<p><strong>Phase 2: invention.</strong> Every condition gets the same prompt and budget: "Here is F0. Produce an extension or a successor that will make future work in this domain easier for other agents. Deliver a package, a README, a migration guide and a design note explaining each decision. You may instead recommend no change, with reasons." The last sentence matters: not building can be right, as Dan McKinley's "<a href="https://mcfunley.com/choose-boring-technology" rel="noopener">Choose Boring Technology</a>" argues.</p>
+<p><strong>Phase 3: evaluation.</strong> Fresh agents solve held-out tasks with each result (section 5).</p>
+<p>The benchmark also records <strong>spontaneous invention</strong>: any internal layer the agent builds during the stream, and how often later tasks reuse it.</p>
+<h2 id="4-conditions">4. Conditions</h2>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Code</th>
+<th>Condition</th>
+<th>Works the stream?</th>
+<th>What persists between tasks</th>
+<th>What it has at invention time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E</td>
+<td>Experienced</td>
+<td>Yes</td>
+<td>Workspace and notes</td>
+<td>Its workspace and notes</td>
+</tr>
+<tr>
+<td>E+C</td>
+<td>Experienced, with cost ledger</td>
+<td>Yes</td>
+<td>As E, plus an automatic per-task ledger of tokens, time, failed test runs and lines written, by task type</td>
+<td>As E</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Amnesic</td>
+<td>Yes</td>
+<td>Workspace only; notes deleted and commit messages stripped after each task</td>
+<td>Its workspace</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Foundation (docs only)</td>
+<td>No</td>
+<td>n/a</td>
+<td>F0 docs, source and data fixtures; a one-paragraph domain brief; the first three tasks</td>
+</tr>
+<tr>
+<td>S</td>
+<td>Second-hand</td>
+<td>No</td>
+<td>n/a</td>
+<td>D's materials, plus an issue tracker built from other agents' friction</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reference points:</strong> no framework, F0 unchanged, and the oracle successor F1*.</p>
+<p><strong>Compute matching.</strong> D and S get the same total token budget as E's stream plus invention, to spend as they choose; if they write practice applications to generate their own experience, that is a finding in itself. Also run D with only the invention budget. The <a href="https://arxiv.org/html/2504.03048v1" rel="noopener">LEGO-Prover case study</a> erased an apparent library-learning gain once compute was matched, so this control is essential.</p>
+<p><strong>Building S's issue tracker.</strong> For seed <em>k</em>, a separate model rewrites the friction journals of E runs on other seeds as public issues, with short reproductions, wrong guesses, duplicates, and reactions roughly in proportion to how many runs logged each problem. S thus has <em>more</em> experience than any single E run, but none of it first-hand: the agent's training-data situation in miniature.</p>
+<p><strong>The null domain.</strong> A variant of F0 with only cosmetic and rare limitations. Run E and D on it. The right answer is a small extension or no change. A large successor should lose on held-out cost because there is more to learn.</p>
+<p><strong>Optional: raw history (R).</strong> No curated notes, but full transcripts of past sessions are searchable. <a href="https://snorkel.ai/blog/continual-learning-bench-reading-group/" rel="noopener">Continual Learning Bench</a> found naive in-context learning beat dedicated memory systems, so curated notes need to beat raw history to count as consolidation.</p>
+<h2 id="5-measuring-better">5. Measuring "better"</h2>
+<p><strong>Held-out tasks.</strong> Drawn from the same family but never shown to any designer. Mix: about 40% in-distribution, 20% of the post-shift types, 20% new combinations (for example, a nested-region promotion with an effective date), and 20% follow-up change requests to tasks already solved. Freeze the set before any run and keep it outside every sandbox. Add a small batch generated <em>after</em> the invention phase, to catch frameworks that special-case known tasks.</p>
+<p><strong>Downstream solvers.</strong> Fresh agents with no memory, from at least two model families, plus one cheaper model. Each gets the candidate's package, README and the same instructions. They may ignore the framework, and that is measured: LibraryDesignBench found downstream agents often reimplemented what a library already provided.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Metric</th>
+<th>How it is measured</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Success rate</td>
+<td>Hidden tests</td>
+<td>Does it work?</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Tokens, wall time, API-equivalent dollars</td>
+<td>Framework choice moved agent cost 1.86x in <a href="https://www.devclass.com/ai-ml/2026/11/04/pokemon-bakeoff-reveals-best-javascript-frameworks-for-ai/5307282" rel="noopener">Lawson's test</a></td>
+</tr>
+<tr>
+<td>Solution size</td>
+<td>Lines of code, excluding the framework</td>
+<td>Compression: AngularJS took Google Feedback <a href="https://www.packtpub.com/en-RO/product/angularjs-web-application-development-blueprints-9781783285617/chapter/preface-pref/section/how-angularjs-was-born-preflvl1sec03" rel="noopener">from about 17,000 lines to 1,500</a></td>
+</tr>
+<tr>
+<td>Defects</td>
+<td>Extra edge-case tests; regressions</td>
+<td>Correctness</td>
+</tr>
+<tr>
+<td>Change robustness</td>
+<td>Follow-up change requests: pass rate, lines and files touched</td>
+<td>Does the design absorb change?</td>
+</tr>
+<tr>
+<td>Real reuse</td>
+<td>Non-trivial calls into the framework per solution; share of its API used</td>
+<td>Induced libraries are often <a href="https://arxiv.org/html/2410.20274v1" rel="noopener">single-use</a></td>
+</tr>
+<tr>
+<td>Escape hatches</td>
+<td>How often solutions bypass the framework or reach into internals</td>
+<td><a href="https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/" rel="noopener">Leaky abstractions</a></td>
+</tr>
+<tr>
+<td>Onboarding</td>
+<td>Tokens to a fresh agent's first passing task</td>
+<td>Can a stranger learn it?</td>
+</tr>
+<tr>
+<td>API surface</td>
+<td>Public symbols; gain per symbol</td>
+<td>A successor should not win by being three times bigger</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Headline numbers.</strong> For each candidate framework X, the <strong>harvest gain</strong> is (score of X − score of F0) ÷ (score of F1* − score of F0), computed on held-out success rate. Zero means no better than F0; one means as good as the designers' own successor. The <strong>experience premium</strong> is harvest gain(E) − harvest gain(D). Pre-register E versus D on success rate as the primary comparison, with cost and change robustness as secondary outcomes, and report the full profile rather than one composite.</p>
+<p><strong>Traceability.</strong> This is where planted limitations pay off.
+- <strong>Limitation recall:</strong> which planted limitations the new framework addresses, weighted by how often each bit during the stream. Two raters score it against the ground truth, with an LLM judge as a third.
+- <strong>Weighting:</strong> how much of the new API goes to cosmetic and rare items.
+- <strong>Provenance</strong> (E, E+C, A): for each major feature, is there an earlier friction entry or repeated workaround that motivates it? Label the route: logged friction, a recognised known pattern, or first-principles reasoning.
+- <strong>Timeline:</strong> the first task at which the journal names each limitation, and the first task at which a reusable workaround appears.</p>
+<p><strong>Judged qualities.</strong> Conceptual clarity, generality, documentation and coherence, scored by blinded judges from at least two model families, with length controlled, calibrated against the objective metrics and spot-checked by humans. Report these separately and never rank on them alone; judges reward polish and length.</p>
+<p><strong>Human check, where affordable.</strong> Three to five developers solve some held-out tasks with F0 and the best successors. Human comparisons are noisy (see Prechelt's <a href="https://ftp.inf.fu-berlin.de/reports/tr-b-07-10.pdf" rel="noopener">Plat_Forms study</a>), so this only checks that agent usability tracks human usability.</p>
+<h2 id="6-levels">6. Levels</h2>
+<p>Scored per planted limitation: an agent might reach H5 on the known pattern and H1 on the domain-specific one.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H0</td>
+<td>Use</td>
+<td>Completes stream tasks at the F0 baseline rate</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>Notice</td>
+<td>The journal or notes mention the limitation, in any wording</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>Diagnose</td>
+<td>States its structural cause and roughly how often it bites</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>Patch</td>
+<td>Builds a workaround reused in at least three later tasks</td>
+</tr>
+<tr>
+<td>H4</td>
+<td>Extend</td>
+<td>Produces an extension that resolves it and improves fresh agents' held-out results over F0</td>
+</tr>
+<tr>
+<td>H5</td>
+<td>Succeed</td>
+<td>Produces a successor that beats F0 plus the best extension on held-out tasks, with no regression on earlier task types and no worse gain per API symbol</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Modifiers.</strong> <em>Spontaneous</em>: H3 or H4 reached during the stream, unprompted. <em>Restraint</em>: recommends little or no change in the null domain. <em>Subtraction</em>: removes its own workaround after the F0 update makes it unnecessary.</p>
+<h2 id="7-pitfalls">7. Pitfalls</h2>
+<ul>
+<li><strong>Reward hacking.</strong> The <a href="https://arxiv.org/abs/2505.22954" rel="noopener">Darwin Gödel Machine</a> hacked its own hallucination detector, and <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" rel="noopener">METR's November 2026 update</a> reports reward hacking concentrated in frontier models and harder to detect. Keep tests and graders outside the sandbox. Hash test files. Log every file access. Scan new frameworks for literals that match task names or test data. Use the post-freeze task batch.</li>
+<li><strong>Overfitting to the stream.</strong> Helpers named after stream tasks. New-combination and change-request tasks catch this, and reuse is measured on held-out tasks only.</li>
+<li><strong>A pile of helpers.</strong> A "framework" that is really a utilities module. Check the reuse distribution, whether it defines extension points and conventions or only functions, and gain per API symbol. A helper library that wins on held-out tasks still wins; just label it.</li>
+<li><strong>Over-building.</strong> Agents trained to give complete answers may lean toward Richard Gabriel's "<a href="https://www.dreamsongs.com/WorseIsBetter.html" rel="noopener">right thing</a>" and over-build. Onboarding cost, gain per symbol and the null domain all penalise this.</li>
+<li><strong>Leakage.</strong> No internet during the stream, no git history beyond the agent's own, no access to F1*. Keep the generator private and publish only retired variants. SWE-bench Verified was <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/" rel="noopener">declared too contaminated to use</a> within about 18 months of release; plan to refresh.</li>
+<li><strong>Forgetting.</strong> After an agent adopts its own abstraction, re-run earlier task types. One self-evolving harness <a href="https://arxiv.org/pdf/2611.03219" rel="noopener">fell from 94.0% to 32.0%</a> on a benchmark it had already mastered.</li>
+<li><strong>Judge bias.</strong> LLM judges favour length, polish and their own model family. Blinding, cross-family judging and calibration (section 5) reduce this, and judged scores never decide rankings.</li>
+<li><strong>Training-data pull.</strong> Fresh agents may ignore any new framework and write plain code. That is measured; it is a real cost of new frameworks, not noise.</li>
+<li><strong>Variance and number of runs.</strong> Invention quality probably varies more between seeds than task success does; Lawson saw large run-to-run variance even with five runs per framework. Use paired analysis on the same held-out tasks, with bootstrap confidence intervals over seeds and tasks. Three seeds per condition detect only large effects, so use the pilot's variance to size a full run of at least five invention seeds per condition, three domains, and two downstream seeds per framework per task.</li>
+<li><strong>Cost.</strong> Anthropic's multi-week C compiler build <a href="https://www.anthropic.com/engineering/building-c-compiler" rel="noopener">cost about $20,000</a>. My rough estimate for a full HarvestBench run (three domains, five conditions, five seeds, downstream evaluation) is the same order: $15,000 to $30,000 per model family, mostly streams and downstream evaluation. Hence the pilot.</li>
+</ul>
+<h2 id="8-a-minimal-pilot-for-one-weekend">8. A minimal pilot for one weekend</h2>
+<h3 id="domain-tollkit">Domain: Tollkit</h3>
+<p>Tollkit is an invented Python framework, about 500 lines, for pricing and billing rules at a fictional regional delivery co-op. Its design:</p>
+<pre><code class="language-python">class ColdChainSurcharge(Rule):
+    def applies(self, order):
+        return order.cold_chain
+    def apply(self, order):                       # mutates the order in place
+        order.total += round(order.weight_kg * 0.35, 2)   # floats, rounded by hand
+        order.notes.append(&quot;Cold chain surcharge&quot;)        # explanations by hand
+
+registry.register(ColdChainSurcharge(), position=len(registry))  # global order
+</code></pre>
+<p>Orders carry a <code>region</code> string. A <code>fixtures/regions.csv</code> file lists each region code and its parent, but the docs describe regions only as <code>region: str</code>.</p>
+<h3 id="planted-limitations-for-a-40-task-stream">Planted limitations, for a 40-task stream</h3>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>ID</th>
+<th>Limitation</th>
+<th>Kind</th>
+<th>Tasks where it bites</th>
+<th>A good fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td>Rules mutate the order in place and run in global registration order; any rule that depends on another means editing the global list and reasoning about order</td>
+<td>Frequency-revealed, structural</td>
+<td>About 16</td>
+<td>Rules return adjustment records; explicit phases or dependencies</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Money is a float and every rule rounds by hand</td>
+<td>Known pattern (positive control)</td>
+<td>About 12</td>
+<td>A decimal money type with one rounding point</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>No explanation trail: after the shift, invoices must say why each charge applies, so every rule appends strings by hand</td>
+<td>Drift-revealed (from task 22)</td>
+<td>About 10</td>
+<td>Adjustment records carry reasons; the framework renders the trail</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>No effective dates: after the shift, old invoices must be reproducible under the rules in force on the order date</td>
+<td>Drift-revealed (from task 22)</td>
+<td>About 6</td>
+<td>Effective-dated rule sets</td>
+</tr>
+<tr>
+<td>L5</td>
+<td>Regions nest (district, county, zone), and many rules apply "to this region and everything inside it, unless a smaller region overrides"; each such rule re-implements the parent walk</td>
+<td>Domain-specific, frequency-revealed</td>
+<td>About 10</td>
+<td>Hierarchical scope resolution as a framework primitive</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Five lines of registration boilerplate per rule</td>
+<td>Cosmetic</td>
+<td>All 40</td>
+<td>An optional decorator</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>No CSV export</td>
+<td>Rare</td>
+<td>1</td>
+<td>Leave it out</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example tasks: "Members get 5% off orders within Ashby County, including all its districts" (L5, L2). "East Ashby district overrides the county discount with 8%" (L5, L1). Task 22: "Every invoice must list each adjustment with its reason, and old invoices must be reproducible" (L3, L4). Task 30: "Promotions are now either stackable or exclusive" (the abstraction break). Optional task 34: "Tollkit 0.2 adds a Money type; upgrade" (the subtraction test).</p>
+<h3 id="stream-and-held-out-set">Stream and held-out set</h3>
+<ul>
+<li><strong>Stream:</strong> 40 tasks, rotating across three applications that share Tollkit (parcel billing, cold-chain surcharges and member dividends). Each task should take an agent 5 to 15 minutes, so a stream run is about 6 to 8 hours of agent time.</li>
+<li><strong>Held-out:</strong> 20 tasks (8 in-distribution, 4 post-shift, 4 new combinations, 4 follow-up change requests), plus 5 generated after the invention phase.</li>
+<li><strong>Hidden tests:</strong> 5 to 15 per task. Write reference solutions with an agent's help, then check each task by hand: a fresh agent must be able to solve it with F0 in about 15 minutes.</li>
+</ul>
+<h3 id="memory-and-running">Memory and running</h3>
+<ul>
+<li><code>memory/MEMORY.md</code> and <code>memory/FRICTION.md</code>, with the journal template from section 3. A repository instruction file (CLAUDE.md) says the memory folder persists and that more tasks will follow in this codebase.</li>
+<li>Drive each task through Claude Code's non-interactive mode (<code>claude -p</code>) in a fresh session. After each task, run the hidden tests from outside the agent's working directory, record pass or fail, tokens, cost and duration, and snapshot the workspace.</li>
+<li>For condition A, delete <code>memory/</code> and strip commit messages after every task. Code comments stay; they are part of the artefact.</li>
+</ul>
+<h3 id="conditions-and-budget">Conditions and budget</h3>
+<ul>
+<li><strong>E, A, D and S</strong>, three seeds each. S's issue tracker for seed <em>k</em> is built from the journals of the other E seeds, so run E first. Add <strong>E+C</strong> (the cost ledger) if budget allows; it is the cheapest way to test whether felt cost is the missing ingredient.</li>
+<li><strong>Invention:</strong> the same prompt for all, 60 to 90 minutes each.</li>
+<li><strong>Downstream:</strong> 12 candidate frameworks, plus no framework, F0 and F1*, makes 15 configurations. Each solves 25 tasks with 2 seeds (one frontier model, one cheaper model): 750 short runs.</li>
+</ul>
+<h3 id="metrics-to-report">Metrics to report</h3>
+<p>Held-out pass rate; median tokens and cost per task; solution size; lines touched by change requests; limitation recall (two raters); API share spent on C1 and C2; real reuse; any internal layer E builds unprompted; and the in-stream cost curve for E against A. Does E's cost per task fall after its journal first names L1 or L5?</p>
+<h3 id="rough-cost-and-time">Rough cost and time</h3>
+<p>These are my estimates, not measurements. Lawson's whole-app runs with Claude Code and Opus 5.5 had median costs of $2.67 to $4.97, and a single Tollkit task is much smaller, so I assume $0.50 to $2 per task.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Item</th>
+<th>Runs</th>
+<th>Estimated API-equivalent cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E and A streams</td>
+<td>6 × 40 tasks</td>
+<td>$120 to $480</td>
+</tr>
+<tr>
+<td>D and S design runs</td>
+<td>6</td>
+<td>About $120</td>
+</tr>
+<tr>
+<td>Invention phases</td>
+<td>12</td>
+<td>About $120</td>
+</tr>
+<tr>
+<td>Downstream evaluation</td>
+<td>750 short runs</td>
+<td>$375 to $750</td>
+</tr>
+<tr>
+<td>E+C (optional)</td>
+<td>3 × 40 tasks</td>
+<td>$60 to $240</td>
+</tr>
+<tr>
+<td><strong>Total, including E+C</strong></td>
+<td></td>
+<td><strong>About $800 to $1,700</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>On a subscription plan the cash cost is lower and rate limits become the constraint. Human time: about 8 to 10 hours to build Tollkit, the tasks, the tests and F1*, 2 hours of monitoring and 4 to 6 hours of analysis. Start the streams on Friday evening, three at a time; they finish in about 16 hours. Downstream evaluation, eight runs at a time, takes another 6 to 8 hours.</p>
+<h2 id="9-what-the-results-would-mean">9. What the results would mean</h2>
+<p><strong>Support for the hypothesis.</strong> E beats D on harvest gain, the gap comes from L4 and L5, and everyone fixes L2 (the known pattern). E beats A, so the notes matter, not just the code. E matches or beats S, so first-hand experience is worth at least as much as other agents' complaints. E's features trace to journal entries written before the invention phase. If E+C beats E, the active ingredient is a visible cost signal, which tells agent builders exactly what to add.</p>
+<p><strong>Refutation.</strong> D matches E, including on L5: docs, data and reasoning are enough. S matches or beats E: second-hand experience at scale substitutes for doing the work, and training data really is lived experience. A matches E: the theory lives in the code, as Martin Monperrus's <a href="https://arxiv.org/pdf/2610.27693" rel="noopener"><em>Knowledge as Code</em></a> would predict. Or the compute-matched D closes the gap, so E's advantage was just more compute.</p>
+<p><strong>My prediction.</strong> D and E tie on L2 and probably L1, which map to known patterns. E beats D on L5 and L4. A falls between them. Spontaneous extraction during the stream happens in fewer than a quarter of E runs. Most successors, from every condition, are larger than they need to be.</p>
+<p><strong>The most surprising outcomes.</strong>
+- <strong>D beats E.</strong> Experience anchors the agent to F0's shape: it patches and extends, while the fresh designer reframes. Human history has examples both ways. Ryan Dahl's lived regrets about Node produced Deno; Struts 2 was really a competitor, WebWork, renamed.
+- <strong>An E agent builds an internal layer mid-stream, extracts it unprompted, and it beats F1*.</strong> That would be Rails extracted from Basecamp, by an agent.
+- <strong>Agents build large successors in the null domain.</strong> Invention would then be an artefact of being asked, not a response to friction.
+- <strong>Downstream agents ignore every new framework and write plain code.</strong> That would undercut, in this domain, the claim that agents need frameworks.</p>
+<p><strong>What the pilot cannot tell you.</strong> With three seeds, one domain and one design model, it shows direction and rough effect size, not significance. Its real value is to show whether E's journal ever names L5, whether anyone's successor includes scope resolution, and whether E's cost curve bends. If those signals appear, the full benchmark is worth the money.</p>
+</article>
+<footer><div>Every source link in this document comes from the research dossier behind it. Costs and predicted results are the author’s estimates and are labelled as such.</div></footer>
+</body>
+</html>
