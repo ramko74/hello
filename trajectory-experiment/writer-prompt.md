@@ -8,7 +8,7 @@ The blog's author has a hypothesis: LLMs rarely produce genuinely new insight pa
 To test it, five researchers built a chronological dossier covering March 2023 (GPT-4) to December 2026. It covers the work around LLMs as it moved from prompt engineering to AI engineering and RAG, then context engineering, then agentic engineering. It records what happened, what people believed and predicted at each point, and what the labor market did. One file covers July–December 2026, the six months after your training cutoff.
 
 ## Step 1: read the whole dossier first
-Read every file in `/home/user/hello/trajectory-experiment/dossier/` completely, in order (00 → 05), before writing anything. Read long files in chunks until you reach the end; do not skim or stop early. Pay particular attention to:
+Read `/home/user/hello/trajectory-experiment/dossier-full.md` completely, from the first line to the last, before writing anything. It is about 54,000 words (parts 00 → 05 in one file). Read it in consecutive chunks (for example 400–600 lines at a time) until you reach the end; do not skim, sample or stop early. Pay particular attention to:
 - how each framing replaced the one before it, and the stated reasons;
 - predictions that aged badly, and why they seemed reasonable at the time;
 - the drift in the advice given to engineers over time;
