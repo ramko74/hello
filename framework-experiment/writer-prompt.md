@@ -12,7 +12,7 @@ The author's questions:
 - Can we test it? The author's sketch: an agent works for 10, 13 or 24 hours through a series of problems using a particular framework. It learns that framework's limits, then either builds a new framework or extends the old one. Could that be a benchmark in itself?
 
 ## Step 1: read the whole dossier first
-Four researchers built a dossier:
+Four researchers built a dossier (about 47,000 words):
 - the origin stories of backend, front-end and ML frameworks (the pain behind each, in the creators' own words);
 - the theory of how abstractions get invented;
 - the research on agents that learn from experience, library learning and related benchmarks, including July–December 2026, after your training cutoff.
