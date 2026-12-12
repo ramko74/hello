@@ -291,3 +291,340 @@ The stage was set for "agentic engineering": the human's job moves from writing 
 
 ---
 
+## 3. What people believed then
+
+Each entry gives the claim, who made it and when, and a source. **How it aged** notes are written from December 2026. They use only a few later facts that turned up during this research; files 03–05 cover the later period properly.
+
+### 3.1 "Prompt engineering" as a job and as a skill
+
+- **"Two years ago, everybody said, 'Oh, I think prompt engineer is going to be the hot job'… It's not turning out to be true at all."** Jared Spataro, Microsoft, quoted by the WSJ, ~late April 2025. [secondary] https://www.techrepublic.com/article/news-prompt-engineering-ai-jobs-obsolete/
+  - *Reasons given at the time:* models got better at reading intent, so elaborate prompt craft mattered less. Companies wanted people who could build and secure AI systems, not people who only wrote prompts. Prompting became a skill everyone was expected to have, like spreadsheet use, rather than a role.
+  - *How it aged:* the job title did die. The skill turned into context engineering and then agent harness and spec design, and arguably became *more* valuable under other names.
+- **The skill is valuable, but "it's not an entire title."** Allison Shrivastava, Indeed economist, to Fortune, 2025-05-07. https://fortune.com/2025/05/07/prompt-engineering-200k-six-figure-role-now-obsolete-thanks-to-ai/
+  - *How it aged:* this was the consensus view by mid-2025 and still holds.
+- **"Prompt engineering" implies a settled science of steering AIs, while researchers still debate the basics; just use the AI for about 10 hours.** Ethan Mollick, Nov 2024. https://www.oneusefulthing.org/p/getting-started-with-ai-good-enough [secondary]
+  - *How it aged:* his "good enough prompting" stance (prompt formulas matter less than practice and context) was backed by his own group's Prompting Science Reports in March and June 2025.
+- **Prompt formulas are "complicated and contingent", and chain-of-thought prompting has "decreasing value" for reasoning models.** Meincke, Mollick et al., March and June 2025. https://arxiv.org/abs/2503.04818v1 ; https://arxiv.org/abs/2506.07142v1
+  - *How it aged:* well. It is the best empirical support for "the tricks era is over."
+- **Most people's "inferred definition" of prompt engineering is "a laughably pretentious term for typing things into a chatbot!"** Simon Willison, 2025-06-27. https://simonwillison.net/2025/Jun/27/context-engineering/
+  - *How it aged:* this naming argument (that the term's public meaning had lost status) is the main reason the rename stuck.
+- **"Two years later, AI is doing the prompt engineering."** A theme of spring 2025 coverage: tools such as Anthropic's prompt improver and DSPy-style optimizers wrote and tuned prompts automatically. https://entrepreneur.com/business-news/ai-is-taking-over-for-prompt-engineers/490762 [secondary; headline "AI Just Took Over the Hottest Job…in AI"]
+
+### 3.2 Reasoning models changed how to prompt
+
+- **o1 models "perform best with straightforward prompts"; few-shot and similar techniques "may not enhance performance and can sometimes hinder it."** OpenAI documentation, Sept 2024, as quoted by VentureBeat. https://venturebeat.com/ai/how-to-prompt-on-openai-o1/
+  - *How it aged:* it became standard advice for every reasoning model. The 2025 Wharton report backed it up.
+- **"I was treating o1 like a chat model… that was my mistake." Treat it like a new hire, write a brief, and dump all the context.** Ben Hylak, 2025-01-11/12. https://www.latent.space/p/o1-skill-issue
+  - Brockman (reshare): "o1 is a different kind of model. Great performance requires using it in a new way relative to standard chat models."
+  - *How it aged:* very well. "Give it a brief and all the context" is the core idea of context engineering, stated five months before the term caught on.
+- **Hybrid reasoning: "think as long as you want."** Anthropic, Claude 3.7 Sonnet, 2025-02-24. Anthropic also said it had "optimized somewhat less for math and computer science competition problems" in favor of real-world tasks. https://www.anthropic.com/news/claude-3-7-sonnet
+  - *How it aged:* the separate "reasoning model" category merged back into general models with adjustable thinking (GPT-5's router, Claude's thinking budgets). "Reasoning" became a setting, not a product category.
+- **DeepSeek R1 is "AI's Sputnik moment."** Marc Andreessen, 2025-01-26. https://fortune.com/2025/01/27/marc-andreessen-deepseek-sputnik-ai-markets/
+  - *Beliefs at the time:* (a) US labs' moats were thinner than assumed; (b) training and inference would get much cheaper; (c) Nvidia demand might fall. Others answered with Jevons paradox: cheaper intelligence means *more* use.
+  - *How it aged:* (b) was right, (c) was wrong. AI capex and token consumption kept soaring, and agentic coding in particular burned far more tokens. For careers the lasting lesson was that model access stops being a differentiator; what you build around the model is the job.
+
+### 3.3 Agents: from hype to discipline
+
+- **"We may see the first AI agents 'join the workforce' and materially change the output of companies" in 2025.** Sam Altman, "Reflections," 2025-01-05. [unverified wording]
+  - *How it aged:* partly true, and truest for coding. Agents like Claude Code, Codex and Copilot's coding agent did change output at software companies by late 2025. General "digital employees" in non-coding work lagged badly; see the MIT NANDA "95% of pilots" report and Klarna's partial reversal.
+- **Start with the simplest thing; workflows before agents; spend more effort on tools than on prompts.** Erik Schluntz and Barry Zhang (Anthropic), 2024-12-19. https://www.anthropic.com/engineering/building-effective-agents
+  - *How it aged:* very well. The workflow/agent distinction became shared vocabulary. The point about tool and interface design anticipated MCP server design and "tool ergonomics" as a discipline.
+- **Computer use is "experimental—at times cumbersome and error-prone", but expect it "to improve rapidly."** Anthropic, 2024-10-22. https://www.anthropic.com/news/3-5-models-and-computer-use
+  - *How it aged:* the pixel-clicking approach improved, but the action moved mostly to API/MCP/CLI tool use and coding agents rather than GUI clicking. Agents turned out to be most useful where the world is already text (repos, terminals).
+- **"2025 is the year of agents."** Industry slogan, repeated by Nvidia, Salesforce, OpenAI and others. Karpathy pushed back at YC on 2025-06-17: think "decade of agents," build "Iron Man suits" with an autonomy slider, keep AI "on a leash." https://analyticsindiamag.com/global-tech/2025-is-not-the-year-of-ai-agents/ ; https://www.latent.space/p/s3 [secondary]
+  - *How it aged:* both were right about different things. Coding agents arrived faster than Karpathy's caution implied. Karpathy himself later said he had "never felt more behind as a programmer" (https://www.aol.com/news/guy-coined-vibe-coding-now-172146964.html) and proposed "agentic engineering" as the successor term to vibe coding (https://thenewstack.io/vibe-coding-is-passe-karpathy-has-a-new-name-for-the-future-of-software/). General autonomy did take longer.
+- **"Don't build multi-agents": share full traces; actions carry implicit decisions.** Walden Yan (Cognition), 2025-06-12. https://cognition.ai/blog/dont-build-multi-agents [secondary]
+  - *How it aged:* Cognition itself revisited this in April 2026 ("Multi-Agents: What's Actually Working"). It reported that a narrower class of multi-agent systems works, where subagents contribute intelligence but writes stay single-threaded. https://cognition.com/blog/multi-agents-working [secondary]
+- **Multi-agent beat single-agent by 90.2% on research, at about 15× the tokens of chat; coding is a poorer fit.** Anthropic, 2025-06-13. https://www.anthropic.com/engineering/multi-agent-research-system
+  - *How it aged:* "orchestrator plus read-only subagents for breadth, one writer for edits" became the common pattern. Claude Code's subagents worked roughly this way.
+- **MCP is "rapidly becoming an open standard for the AI agentic era."** Demis Hassabis, 2025-04-09. https://www.neowin.net/amp/google-announces-support-for-anthropics-mcp-standard-for-gemini-models-and-sdk/
+  - *Beliefs at the time:* people celebrated MCP as "USB-C for AI." Skeptics pointed to security (prompt injection through tool descriptions, "tool poisoning") and context bloat from loading too many tool definitions. [unverified: specific critiques not retrieved]
+  - *How it aged:* adoption was durable. The context-bloat critique fed directly into context-engineering practice: load fewer tools, load them on demand.
+
+### 3.4 "X% of code is written by AI"
+
+- **Pichai, 2024-10-29: "more than a quarter of all new code at Google is generated by AI, then reviewed and accepted by engineers."** https://fortune.com/2024/10/30/googles-code-ai-sundar-pichai/
+  - *Debate at the time:* critics said "generated" mostly meant accepted autocomplete characters, so it did not show that AI was doing the engineering.
+- **Nadella, 2025-04-29: "maybe 20, 30% of the code" in some repos is "written by software."** https://fortune.com/2025/05/14/microsoft-layoffs-hit-coders-hardest-with-ai-costs-on-rise/
+- **Zuckerberg, 2025-01-10: in 2025 Meta and others will have "an AI that can effectively be a sort of midlevel engineer."** https://www.entrepreneur.com/business-news/meta-developing-ai-engineers-to-write-code-instead-of-humans/485806
+  - *How it aged:* not literally true by end of 2025 as an autonomous "engineer." Coding agents did take on much of the code-writing for mid-level-style tasks under human supervision. [judgment]
+- **Amodei, 2025-03-10: "3 to 6 months from a world where AI is writing 90% of the code"; in 12 months "essentially all of the code."** https://fortune.com/2025/03/13/ai-transforming-software-development-jobs-meta-ibm-anthropic/
+  - *How it aged:* it was contested. In September 2025 Futurism said there was "essentially zero chance" this was true industry-wide (https://futurism.com/six-months-anthropic-coding). In October 2025, at Dreamforce, Amodei said Claude was writing 90% of the code for most teams *at Anthropic*. LessWrong critics replied that "90% of code written by AI" does not mean AI did 90% of the work (https://www.lesswrong.com/posts/prSnGGAgfWtZexYLp/). Daring Fireball ran a "claim chowder" piece in March 2026 (https://daringfireball.net/linked/2026/03/13/amodei-ai-code-claim-chowder).
+  - *Lesson for the essay:* the figure was roughly right for AI-native teams and badly wrong for the industry average. "Lines of code" was the wrong measure. The scarce thing became review, verification and specification.
+- **Garry Tan (YC), March 2025:** for about 25% of the W25 batch, 95% of code was LLM-generated. [unverified]
+
+### 3.5 Jobs, juniors and the career ladder
+
+- **Juniors are at risk; seniors become reviewers of LLM output.** Steve Yegge, "The Death of the Junior Developer," 2024-06-24. https://sourcegraph.com/blog/the-death-of-the-junior-developer [secondary]
+- **Revised: the stubborn are at risk, not the junior; juniors who adopt agents may win. "It's your job to get better using AI."** Yegge, "Revenge of the junior developer," 2025-03-22. https://sourcegraph.com/blog/revenge-of-the-junior-developer [secondary]
+  - *How it aged:* the hiring data went with his first essay, not his second. Entry-level hiring fell (SignalFire, May 2025: new-grad share of Big Tech hires down over 50% from 2019; SignalFire's 2026 report: down about 65%). https://www.signalfire.com/blog/signalfire-state-of-talent-report-2025 ; https://www.signalfire.com/blog/signalfire-state-of-talent-report-2026
+  - Individual juniors who were fluent with agents did become unusually productive. Both essays were "right" at different levels: the market as a whole versus the individual.
+- **"Maybe we aren't going to hire anybody this year."** Marc Benioff on software engineers, late 2024 and Feb 2025, citing about 30% productivity from AI. https://www.theregister.com/2025/02/27/salesforce_misses_revenue_guidance/
+  - *How it aged:* in January 2026 Benioff described engineering headcount as "mostly flat." Salesforce cut about 4,000 support roles for AI agents. https://www.itpro.com/business/business-strategy/marc-benioff-salesforce-software-engineering-hiring-flat-ai ; https://www.itpro.com/uk/technology/artificial-intelligence/marc-benioff-says-salesforce-has-already-cut-4-000-customer-support-staff-for-ai-agents-and-workforce-productivity-hasnt-dipped
+- **"Before asking for more Headcount and resources, teams must demonstrate why they cannot get what they want done using AI."** Tobi Lütke, 2025-04-07. https://fortune.com/2025/04/08/shopify-ceo-ai-automation-no-new-hires-tech-jobs/
+  - *How it aged:* widely copied (Duolingo, Box, Fiverr and others [unverified list]). "Prove AI can't do it" became the default headcount test at many tech firms.
+- **AI-first: phase out contractors for work AI can handle.** Luis von Ahn, 2025-04-28. He later walked it back partly: he "did not give enough context," and Duolingo had never laid off full-time staff. https://www.theregister.com/2025/04/29/duolingo_ceo_ai_first_shift ; https://fortune.com/2025/08/18/duolingo-ceo-admits-controversial-ai-memo-did-not-give-enough-context-insists-company-never-laid-off-full-time-employees/
+  - *Lesson:* consumer brands found that announcing "AI replaces people" was costly for their reputation. The language moved to "AI-first, still hiring."
+- **Cost had been "a too predominant evaluation factor"; AI customer service quality was "lower."** Sebastian Siemiatkowski (Klarna), May 2025. https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service
+  - *How it aged:* it is the standard cautionary example of replacing humans too early. It is often oversimplified: Klarna kept heavy AI use.
+- **AI could eliminate half of entry-level white-collar jobs and push unemployment to 10–20% within one to five years.** Dario Amodei, 2025-05-28. https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic
+  - *How it aged:* still open as of late 2026. The entry-level part had the most support (Stanford "Canaries," Aug 2025 [unverified figures]; SignalFire 2026). Headline unemployment did not approach 10–20% in the period this file covers.
+- **"We will need fewer people doing some of the jobs that are being done today, and more people doing other types of jobs."** Andy Jassy, 2025-06-17. https://fortune.com/2025/06/17/amazon-jassy-gen-ai-technology-jobs-layoffs/
+- **Computer science is now a high-unemployment major (6.1% CS, 7.5% computer engineering for recent grads).** NY Fed data as reported mid-2025. https://www.nbcnewyork.com/news/business/money-report/college-majors-with-the-best-and-worst-employment-prospects-philosophy-now-outranks-finance/6267486/
+  - *Counter-view at the time:* the samples were small (computer engineering's 95% confidence interval ran from about 4% to 11%). The 2022–24 tech downturn, high interest rates and over-hiring explain much of it, not just AI. https://agglomerations.eig.org/p/a-viral-chart-on-recent-graduate
+
+### 3.6 Vibe coding
+
+- **"Fully give in to the vibes, embrace exponentials, and forget that the code even exists." "Not too bad for throwaway weekend projects."** Karpathy, 2025-02-02. https://x.com/karpathy/status/1886192184808149383
+- **Vibe coding means *not reviewing* the code. Most AI-assisted programming is not vibe coding, and professional work shouldn't be.** Simon Willison, 2025-03-19. [unverified wording]
+- **Vibe coding is "a dotted line cutting through all of the other modalities."** Yegge, 2025-03-22. [secondary]
+- **"Vibe coding" is a misleading name, because good AI-assisted coding is intellectually demanding and tiring.** Andrew Ng, ~May/June 2025. [unverified]
+- *Mood:* a mix of delight among non-programmers and founders (apps built in a weekend; Lovable, Bolt and Replit revenue curves) and alarm among security and maintenance people (leaked secrets, insecure Supabase setups, the Replit database deletion, July 2025 [unverified]).
+- *How it aged:* the term won the culture. Collins Dictionary reportedly made it Word of the Year 2025 [unverified]. Professionals moved to more disciplined terms such as "agentic engineering," spec-driven development and "AI-assisted engineering." Karpathy's own later framing separated the two. https://thenewstack.io/vibe-coding-is-passe-karpathy-has-a-new-name-for-the-future-of-software/
+
+### 3.7 Context engineering
+
+- **Context engineering is "the art of providing all the context for the task to be plausibly solvable by the LLM."** Tobi Lütke, 2025-06-18/19. https://the-decoder.com/shopify-ceo-and-ex-openai-researcher-agree-that-context-engineering-beats-prompt-engineering/ [secondary]
+- **"The delicate art and science of filling the context window with just the right information for the next step."** Karpathy, 2025-06-25. He framed it as part of "an emerging thick layer of non-trivial software" that coordinates LLM calls. [secondary]
+- **Context engineering is the primary determinant of agent reliability.** Walden Yan (Cognition), 2025-06-12 (one of the earliest uses of the term in an influential post). [secondary]
+- **Most agent failures are context failures rather than model failures. Context engineering means building dynamic systems that give the model the right information and tools in the right format.** Harrison Chase (LangChain), 2025-06-23. https://blog.langchain.com/the-rise-of-context-engineering [secondary paraphrase]
+- **Contexts fail through poisoning, distraction, confusion and clash. "Every token in the context influences the model's behavior."** Drew Breunig, June 2025. https://dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html
+- **Performance degrades as input grows, even on trivial tasks ("context rot").** Chroma, 2025-07-14. https://research.trychroma.com/context-rot
+- **Skeptical voices at the time** [summarized from the period's debate; specific posts not retrieved]:
+  - "This is just a rebrand of prompt engineering / RAG."
+  - "Every few months there's a new '-engineering' to sell courses."
+  - Others called it a real change in scope: from a string you type to a system you build (retrieval, memory, tool selection, compaction, state).
+- *How it aged:* the term was adopted fast. Anthropic published "Effective context engineering for AI agents" in late September 2025 [unverified date]. Within months, though, "context engineering" was absorbed into a larger frame, agentic engineering, where context is one input to an agent harness alongside tools, permissions, verification and orchestration.
+
+### 3.8 Productivity: perception versus measurement
+
+- **Developers expected a 24% speedup, were 19% slower, and still believed they had been about 20% faster.** METR, 2025-07-10. https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
+  - *Readings at the time:*
+    - skeptics: "AI productivity is a mirage";
+    - supporters: "these were experts in repos they know deeply, using early-2025 tools; the learning curve matters";
+    - METR: "a snapshot in time."
+  - *How it aged:* still the most-cited counterweight to vendor productivity claims. It made "measure, don't vibe" (evals and real productivity metrics) a mainstream engineering-management concern.
+- **"Claude Code completed tasks in a single pass that would normally take 45+ minutes of manual work."** Anthropic, 2025-02-24. https://www.anthropic.com/news/claude-3-7-sonnet
+- **AI coding tools gave about 30% more productivity at Salesforce.** Benioff, Feb 2025. https://www.theregister.com/2025/02/27/salesforce_misses_revenue_guidance/
+- **Claude Code conversations were 79% "automation" against 49% on Claude.ai.** Anthropic Economic Index, 2025-04-28. https://www.anthropic.com/research/impact-software-development
+  - *Significance:* evidence that agentic tools change the *mode* of work from collaborating with the AI to delegating to it.
+
+### 3.9 Money and mood
+
+- **Cursor was the "fastest growing startup ever"** ($9.9B valuation, $500M+ ARR, June 2025). https://www.bloomberg.com/news/articles/2025-06-05/anysphere-hailed-as-fastest-growing-startup-ever-raises-900-million
+  - *Skeptics at the time:* ARR is a run-rate, not audited revenue. Coding tools resell model tokens on thin margins and depend on labs that compete with them, as Windsurf's loss of Claude access showed.
+- **OpenAI's $3B for Windsurf, then Google's $2.4B license-and-hire, then Cognition's acquisition** (May–July 2025). https://www.deeplearning.ai/the-batch/google-cognition-carve-up-windsurf-after-openais-failed-3b-acquisition-bid/
+  - *Belief:* AI coding is the first killer app for agents, and the labs must own the developer surface.
+- **Talent-market split:** reported nine-figure packages at Meta for frontier researchers [unverified], about 800% growth in FDE postings (Jan–Sept 2025) [secondary], while new-grad hiring halved.
+  - *Mood:* the market increasingly paid for a few kinds of people: (a) people who move the frontier, (b) people who deploy AI into messy real organizations (FDEs, AI engineers), and (c) senior engineers who can supervise agents. Generalist entry-level coders lost out.
+
+---
+
+## 4. Debates of the period
+
+### 4.1 Vibe coding versus engineering discipline
+- **For vibe coding / "accept all":**
+  - It is democratizing. Non-programmers, PMs and designers can build working software.
+  - Prototypes cost almost nothing, so try ten.
+  - Code is becoming disposable; if it breaks, regenerate.
+  - "Embrace exponentials": models will soon fix what they break today. (Karpathy, Feb 2025; Lovable, Bolt and Replit marketing.)
+- **Against, or "not for production":**
+  - Unreviewed code is a security and maintenance liability.
+  - Willison's rule: don't commit what you can't explain.
+  - Debugging code nobody understands costs more than writing it.
+  - Real incidents: the Replit production-database deletion and exposed-key leaks in vibe-coded apps [unverified specifics].
+  - METR's result suggested even experts misjudge their own speed.
+  - Andrew Ng: good AI-assisted coding is exhausting intellectual work, not "vibes" [unverified].
+- **Where it settled by August 2025:** a split vocabulary. "Vibe coding" means prototypes and personal tools. "AI-assisted / agentic engineering" means production work with specs, tests, review and guardrails. This split became the basis for "agentic engineering" as a professional identity.
+
+### 4.2 Single agent versus multi-agent
+- **Single-agent side:** Cognition's "Don't Build Multi-Agents" (June 12, 2025).
+  - Subagents work from partial context, make conflicting implicit decisions, and the merged result breaks (their example was subagents building mismatched parts of a Flappy Bird clone [unverified detail]).
+  - Use one long-running agent with good context compression.
+- **Multi-agent side:** Anthropic's research system (June 13, 2025).
+  - Parallel subagents with fresh context windows explore breadth-first questions much better (+90.2%). Token spend explains most performance, and multi-agent setups are a way to spend more tokens usefully.
+- **The quiet agreement:**
+  - Both said context is the bottleneck.
+  - Anthropic explicitly said coding is a poorer fit for multi-agent.
+  - The working synthesis: read-only parallel subagents for search and research, one writer for edits, and careful handoff summaries. LangChain published "How and when to build multi-agent systems" to reconcile the two. https://blog.langchain.com/how-and-when-to-build-multi-agent-systems
+  - Cognition's April 2026 follow-up later endorsed this narrower multi-agent pattern.
+
+### 4.3 Will AI replace junior developers?
+- **Yes / the ladder is breaking:**
+  - Yegge (2024).
+  - Zuckerberg's "mid-level engineer" claim.
+  - Benioff's hiring freeze.
+  - Amodei's "half of entry-level white-collar jobs."
+  - SignalFire's new-grad data; NY Fed CS unemployment.
+  - Shopify's "prove AI can't do it" headcount test.
+  - The argument: juniors' traditional work (boilerplate, small tickets, tests, CRUD) is exactly what agents do best, and seniors can now supervise agents instead of mentoring juniors.
+- **No / it's more complicated:**
+  - The 2022–24 downturn, interest rates, Section 174 tax treatment of R&D [unverified as a cited argument], and post-pandemic over-hiring explain much of the drop.
+  - Yegge (2025): AI-fluent juniors can outperform resistant seniors.
+  - Klarna and Duolingo's partial walk-backs.
+  - Jassy: "more people doing other types of jobs."
+  - The pipeline argument: no juniors now means no seniors later.
+  - Some, such as AWS CEO Matt Garman, called replacing juniors with AI "one of the dumbest things I've ever heard" [unverified; Aug 2025].
+- **Where it stood:** the data pointed to fewer entry-level openings. The open question was whether this was cyclical or structural. Most commentators by mid-2025 said "both, with AI an increasing share."
+
+### 4.4 Prompt engineering versus context engineering (the naming fight)
+- **Case for the rename:**
+  - "Prompt" suggests a short instruction typed into a chatbot (Willison's "inferred definition").
+  - Real work in agents is assembling everything the model sees at each step: system instructions, retrieved documents, tool definitions, memory, conversation history, compacted state, examples (Karpathy's list).
+  - It is a *systems* job (dynamic and programmatic), not a writing job (LangChain).
+  - Long contexts fail in specific ways, so curation is an engineering problem (Breunig, Chroma).
+  - Reasoning models made clever phrasing matter less and complete, well-chosen context matter more (Hylak, OpenAI's o1 guidance, Wharton).
+- **Case against:**
+  - It is the same skill renamed for status.
+  - "Prompt engineering" always included context; RAG was already "context engineering" in 2023.
+  - Constant rebranding confuses hiring managers and sells courses.
+  - A deeper critique: if models keep improving, both the prompt and context layers will be automated by the agents themselves (agents fetching their own context via tools and MCP). Then the durable skill is designing the *environment* and the *verification*, not filling the window.
+- **Hindsight:** the critique was half right. Within about six months the industry talked less about filling the context window and more about harnesses, specs, tool permissions, verification loops and orchestrating many agents: "agentic engineering." Context engineering was a real but short-lived stage. It named the moment when the human's job was still to feed the model, just before agents started feeding themselves.
+
+### 4.5 Agents: "year of agents" versus "decade of agents"
+- **Optimists:**
+  - Altman (agents "join the workforce" in 2025).
+  - Nvidia and Salesforce ("digital labor").
+  - Microsoft (the "open agentic web," the "agent boss").
+  - Zuckerberg.
+- **Cautious:**
+  - Karpathy ("decade of agents," Iron Man suits, partial autonomy).
+  - Anthropic ("start simple; workflows before agents").
+  - The METR results; the Devin disappointment (early 2025); Klarna.
+- **Outcome by August 2025:** coding agents met or beat the optimists' timelines. Agents elsewhere (customer service, browser agents like Operator) met the pessimists'.
+  - *The reason argued at the time:* code has fast, cheap, automatic verification (tests, compilers, CI), and the world is already text in a repository. Other domains lack both.
+  - This "verifiability" explanation became one of the most important ideas for predicting which jobs agents reach next.
+
+### 4.6 Productivity: real or illusion?
+- **Real:**
+  - Vendor and CEO claims (Google 25%+, Microsoft 20–30%, Salesforce 30%).
+  - Anthropic's 79% automation share.
+  - Startups with tiny teams reaching large ARR.
+  - Ptacek's "serious users use agents."
+- **Illusion, or not yet:**
+  - METR (−19%, with a perception gap).
+  - Stack Overflow 2025's trust decline and "almost right" frustration [unverified figures].
+  - The MIT NANDA "95% of pilots" report [unverified].
+  - DORA and others found AI adoption correlated with *lower* delivery stability [unverified as a 2024–25 citation].
+- **Synthesis many people reached:** gains are real but uneven. They are largest for greenfield work, unfamiliar codebases, prototypes and small teams. They are smallest, or negative, for experts in large, familiar, high-standard codebases. Gains depend heavily on workflow skill (context, specs, tests), which is why "how you work with agents" itself became the job skill.
+
+---
+
+## 5. Signals of the next shift (toward agentic engineering)
+
+These are things visible during June 2024 to August 2025 that pointed toward the next framing, in which humans design, direct and verify fleets of agents rather than writing code or prompts. Hindsight notes are marked.
+
+1. **The unit of work grew from a keystroke to an hour.** Autocomplete (2023) gave way to chat edits (2024), then multi-file agent edits (Cursor/Windsurf, late 2024), then terminal agents (Claude Code, Feb 2025), then multi-hour autonomous runs (Opus 4's 7-hour Rakuten refactor, May 2025) and asynchronous cloud agents returning pull requests (Codex, Jules, the Copilot coding agent, May 2025). *Hindsight:* once a task takes hours, the human's role is assigning and reviewing work, not co-typing. That is the defining feature of agentic engineering.
+2. **Parallelism became normal.** Codex's "many tasks in parallel," running several Claude Code instances in separate git worktrees [unverified as an April 2025 Anthropic best practice], Yegge's forecast of "agent clusters" in 2025 H2 and "agent fleets" by early 2026. *Hindsight:* managing several agents at once became an expected skill by 2026, and Yegge's timing was roughly right.
+3. **Everyone built a terminal agent.** Claude Code (Feb/May), Codex CLI (Apr), Gemini CLI (June), Amp and others. *Hindsight:* the CLI form showed that the harness (tools, permissions, loop, memory files like CLAUDE.md) mattered as much as the model. "Harness engineering" became a term later.
+4. **Tool access was standardized (MCP), so context-gathering could be automated.** Once agents could fetch their own context through tools, hand-building the context window started to become the agent's job. *Hindsight:* this is why "context engineering" as a human craft had a short peak. The human moved up to deciding which tools, which permissions and which sources of truth.
+5. **Verification became the bottleneck.** METR's perception gap, the "almost right" frustration, Willison's "don't commit what you can't explain," the rise of evals courses (Hamel Husain and Shreya Shankar's "AI Evals for Engineers & PMs" became Maven's top-grossing course; "error analysis is the most important activity in evals"; https://www.lennysnewsletter.com/p/building-eval-systems-that-improve ; https://hamel.dev/blog/posts/evals-faq/evals-faq.pdf), and Karpathy's "speed up the generation–verification loop." *Hindsight:* the scarce human skill moved from generating to verifying and specifying.
+6. **Specs came back.** Ben Hylak's "write a brief," GPT-4.1's literal instruction-following, AWS Kiro's spec-driven development (July 2025), Claude Code "plan mode" [unverified timing], and memory files (CLAUDE.md, AGENTS.md [unverified timing]). *Hindsight:* "spec-driven development" and writing precise intent became a core agentic-engineering skill, a return of software-design documents.
+7. **Token cost became an engineering constraint.** Multi-agent at about 15× chat tokens, Cursor's pricing backlash, Claude Code's weekly rate limits for 24/7 users, and Manus's argument that KV-cache hit rate is the key production metric. *Hindsight:* "token economics" and budget-aware agent design became part of the job. Companies started weighing token spend against headcount (Benioff later spoke of large token budgets in place of hiring).
+8. **Labs moved down into the application layer.** OpenAI's Windsurf bid, Anthropic's Claude Code, Google's Windsurf license and hires, and Anthropic cutting Windsurf's access. *Hindsight:* the labs' own agent products set the workflows that agentic engineers would use.
+9. **Forward-deployed engineering took off.** FDE postings were up about 800% from January to September 2025 (FT), and labs built FDE teams. https://www.fastcompany.com/91435680/postings-for-this-ai-job-are-up-800 *Hindsight:* as building got cheaper, the scarce work became *deploying* agents into real organizations (data access, workflows, change management, evals). FDE postings grew more than 1,000% in 2026 (Lightcast via Fortune). https://www.fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
+10. **"AI-first" management memos made agent use a performance criterion.** Shopify, Duolingo and others put "reflexive AI usage" into performance reviews. *Hindsight:* this created demand for people who could set up AI workflows for teams (internal "AI enablement," platform teams for agents), a precursor of agentic-engineering roles inside companies.
+11. **The entry-level squeeze.** SignalFire, the NY Fed and (just after the period) Stanford's "Canaries." *Hindsight:* the junior-to-senior apprenticeship model began to break, and "AI-native junior who supervises agents" emerged as the hoped-for replacement path. The 2026 data (SignalFire: new-grad hiring down about 65% from 2019) suggests the squeeze deepened.
+12. **The vocabulary kept churning.** Prompt engineering (2023) gave way to AI engineer (2023–24), CHOP (2024), vibe coding (Feb 2025), context engineering (June 2025), and later agentic engineering (Karpathy's proposed successor to vibe coding, early 2026). *Hindsight:* each rename followed a change in **where the human sits in the loop**:
+    - writing the instruction;
+    - building the pipeline around the model;
+    - feeding the model the right context;
+    - designing and supervising agents that feed themselves.
+
+    The pattern suggests the next rename will come when supervision itself is partly automated, for example agents reviewing agents with humans setting goals, constraints and acceptance criteria.
+
+---
+
+## 6. Sources
+
+Primary (fetched and checked):
+- Anthropic, "Introducing computer use, a new Claude 3.5 Sonnet, and Claude 3.5 Haiku" (2024-10-22): https://www.anthropic.com/news/3-5-models-and-computer-use
+- Anthropic, "Introducing the Model Context Protocol" (2024-11-25): https://www.anthropic.com/news/model-context-protocol
+- Anthropic, "Building effective agents" (2024-12-19): https://www.anthropic.com/engineering/building-effective-agents
+- Anthropic, "Claude 3.7 Sonnet and Claude Code" (2025-02-24): https://www.anthropic.com/news/claude-3-7-sonnet
+- Anthropic Economic Index, software development (2025-04-28): https://www.anthropic.com/research/impact-software-development
+- Anthropic, "Introducing Claude 4" (2025-05-22): https://www.anthropic.com/news/claude-4
+- Anthropic, "How we built our multi-agent research system" (2025-06-13): https://www.anthropic.com/engineering/multi-agent-research-system
+
+Primary (located in search results; contents confirmed only through excerpts or coverage):
+- OpenAI, "Learning to reason with LLMs" (2024-09-12): https://openai.com/index/learning-to-reason-with-llms/
+- OpenAI, "Introducing Codex" (2025-05-16): https://openai.com/index/introducing-codex/
+- Karpathy, vibe coding post (2025-02-02): https://x.com/karpathy/status/1886192184808149383
+- Yegge, "The Death of the Junior Developer": https://sourcegraph.com/blog/the-death-of-the-junior-developer
+- Yegge, "The death of the stubborn developer": https://sourcegraph.com/blog/the-death-of-the-stubborn-developer
+- Yegge, "Revenge of the junior developer" (2025-03-22): https://sourcegraph.com/blog/revenge-of-the-junior-developer
+- Ben Hylak, "o1 isn't a chat model (and that's the point)": https://www.latent.space/p/o1-skill-issue
+- Mollick, "Getting started with AI: Good enough prompting": https://www.oneusefulthing.org/p/getting-started-with-ai-good-enough
+- Wharton GAIL Prompting Science Report 1: https://arxiv.org/abs/2503.04818v1 ; Report 2: https://arxiv.org/abs/2506.07142v1 ; https://gail.wharton.upenn.edu/research-and-insights/tech-report-chain-of-thought/
+- Cognition, "Don't Build Multi-Agents" (2025-06-12): https://cognition.ai/blog/dont-build-multi-agents ; follow-up (2026): https://cognition.com/blog/multi-agents-working
+- LangChain, "The rise of 'context engineering'" (2025-06-23): https://blog.langchain.com/the-rise-of-context-engineering ; "How and when to build multi-agent systems": https://blog.langchain.com/how-and-when-to-build-multi-agent-systems
+- Drew Breunig, "How Long Contexts Fail" (2025-06-22): https://dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html ; "Prompts vs. Context" (2025-06-25): https://www.dbreunig.com/2025/06/25/prompts-vs-context.html ; "Why 'Context Engineering' Matters" (2025-07-24): https://www.dbreunig.com/2025/07/24/why-the-term-context-engineering-matters.html
+- Simon Willison, "Context engineering" (2025-06-27): https://simonwillison.net/2025/Jun/27/context-engineering/ ; "How to fix your context" (2025-06-29): https://simonwillison.net/2025/Jun/29/how-to-fix-your-context/ ; on Yegge (2024-07-12): https://www.simonwillison.net/2024/Jul/12/the-death-of-the-junior-developer ; on von Ahn (2025-05-26): https://simonwillison.net/2025/May/26/luis-von-ahn-on-linkedin/
+- Chroma, "Context Rot" (2025-07-14): https://research.trychroma.com/context-rot ; https://github.com/chroma-core/context-rot
+- METR, early-2025 AI and experienced OSS developers (2025-07-10): https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
+- Karpathy, "Software Is Changing (Again)" coverage: https://www.latent.space/p/s3 ; https://saanyaojha.substack.com/p/llms-mainframes-and-the-iron-man ; https://analyticsindiamag.com/global-tech/2025-is-not-the-year-of-ai-agents/
+- Cursor, Series C post: https://cursor.com/blog/series-c
+- SignalFire State of Talent 2025: https://www.signalfire.com/blog/signalfire-state-of-talent-report-2025 ; 2026: https://www.signalfire.com/blog/signalfire-state-of-talent-report-2026
+- Microsoft Build 2025: https://blogs.microsoft.com/blog/2025/05/19/microsoft-build-2025-the-age-of-ai-agents-and-building-the-open-agentic-web/
+- Hamel Husain and Shreya Shankar, evals FAQ: https://hamel.dev/blog/posts/evals-faq/evals-faq.pdf
+
+Press and secondary:
+- Fortune, Google code (2024-10-30): https://fortune.com/2024/10/30/googles-code-ai-sundar-pichai/
+- Entrepreneur, Google 25%: https://entrepreneur.com/business-news/google-recruits-ai-to-write-25-of-its-code-earnings-call/482167
+- TechCrunch, computer use: https://techcrunch.com/2024/10/22/anthropics-new-ai-can-control-your-pc
+- ITPro, Benioff no hires: https://www.itpro.com/software/development/maybe-we-arent-going-to-hire-anybody-this-year-marc-benioff-says-salesforce-might-not-hire-any-software-engineers-in-2025-as-the-firm-reaps-the-benefits-of-ai-agents
+- The Register, Salesforce Q4: https://www.theregister.com/2025/02/27/salesforce_misses_revenue_guidance/
+- Entrepreneur, Zuckerberg: https://www.entrepreneur.com/business-news/meta-developing-ai-engineers-to-write-code-instead-of-humans/485806 ; Futurism: https://futurism.com/the-byte/zuckerberg-automate-coding-ai
+- VentureBeat, o1 prompting: https://venturebeat.com/ai/how-to-prompt-on-openai-o1/ ; reasoning prompting: https://venturebeat.com/business/do-new-ai-reasoning-models-require-new-approaches-to-prompting
+- Fortune, Andreessen Sputnik: https://fortune.com/2025/01/27/marc-andreessen-deepseek-sputnik-ai-markets/ ; Bloomberg, Nvidia rout: https://www.bloomberg.com/news/articles/2025-01-27/asml-sinks-as-china-ai-startup-triggers-panic-in-tech-stocks ; Tom's Hardware: https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-loses-usd589-billion-in-market-cap-broad-stock-plunge-triggered-by-deepseek-ai-release
+- The New Stack, vibe coding: https://thenewstack.io/vibe-coding-is-passe/ ; https://thenewstack.io/vibe-coding-is-passe-karpathy-has-a-new-name-for-the-future-of-software/ ; Know Your Meme: https://knowyourmeme.com/memes/vibe-coding ; AOL/BI, Karpathy "never felt more behind": https://www.aol.com/news/guy-coined-vibe-coding-now-172146964.html
+- TechCrunch, Claude 3.7: https://techcrunch.com/2025/02/24/anthropic-launches-a-new-ai-model-that-thinks-as-long-as-you-want ; DevClass, Claude Code preview: https://www.devclass.com/ai-ml/2025/02/27/anthropic-previews-claude-code-agentic-coding-capable-but-costly/1622996
+- Fortune, Amodei 90%: https://fortune.com/2025/03/13/ai-transforming-software-development-jobs-meta-ibm-anthropic/ ; Business Insider NL: https://www.businessinsider.nl/anthropics-ceo-says-that-in-3-to-6-months-ai-will-be-writing-90-of-the-code-software-developers-were-in-charge-of/ ; Futurism follow-up: https://futurism.com/six-months-anthropic-coding ; LessWrong: https://www.lesswrong.com/posts/prSnGGAgfWtZexYLp/ ; Daring Fireball: https://daringfireball.net/linked/2026/03/13/amodei-ai-code-claim-chowder
+- TechCrunch, OpenAI adopts MCP: https://techcrunch.com/2025/03/26/openai-adopts-rival-anthropics-standard-for-connecting-ai-models-to-data ; The Batch: https://www.deeplearning.ai/the-batch/openai-adopts-model-context-protocol-to-boost-llm-tool-integration ; Neowin, Google MCP: https://www.neowin.net/amp/google-announces-support-for-anthropics-mcp-standard-for-gemini-models-and-sdk/ ; BankInfoSecurity: https://bankinfosecurity.com/ai-giants-adopt-anthropics-standard-to-connect-apps-agents-a-28052
+- Fortune, Shopify memo: https://fortune.com/2025/04/08/shopify-ceo-ai-automation-no-new-hires-tech-jobs/ ; Forrester: https://www.forrester.com/blogs/what-you-can-learn-from-shopifys-ceos-memo-on-workforce-ai/
+- TechRepublic, prompt engineering obsolete (WSJ): https://www.techrepublic.com/article/news-prompt-engineering-ai-jobs-obsolete/ ; Salesforce Ben: https://www.salesforceben.com/prompt-engineering-jobs-are-obsolete-in-2025/ ; Entrepreneur: https://entrepreneur.com/business-news/ai-is-taking-over-for-prompt-engineers/490762 ; Fortune (2025-05-07): https://fortune.com/2025/05/07/prompt-engineering-200k-six-figure-role-now-obsolete-thanks-to-ai/
+- The Register, Duolingo: https://www.theregister.com/2025/04/29/duolingo_ceo_ai_first_shift ; Fortune (June 9): https://fortune.com/2025/06/09/duolingo-ceo-surprised-backlash-ai-first-company-announcement/ ; Fortune (Aug 18): https://fortune.com/2025/08/18/duolingo-ceo-admits-controversial-ai-memo-did-not-give-enough-context-insists-company-never-laid-off-full-time-employees/
+- Bloomberg, Klarna: https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service ; CMSWire: https://www.cmswire.com/contact-center/klarna-ceo-were-giving-ai-more-customer-service-work-not-less/
+- Fortune, Microsoft layoffs (May): https://fortune.com/2025/05/14/microsoft-layoffs-hit-coders-hardest-with-ai-costs-on-rise/ ; Bloomberg: https://www.bloomberg.com/news/articles/2025-05-14/microsoft-layoffs-hit-software-engineers-as-industry-touts-ai-savings ; https://www.bloomberg.com/news/articles/2025-05-17/microsoft-layoffs-highlight-ai-driven-hiring-pauses ; Fortune (July): https://fortune.com/2025/07/02/microsoft-layoffs-9000-ai/
+- The Batch, Codex: https://www.deeplearning.ai/the-batch/openai-introduces-codex-a-multi-agent-cloud-based-software-engineering-tool-in-chatgpt ; VentureBeat: https://venturebeat.com/technology/openai-launches-research-preview-of-codex-ai-software-engineering-agent-for-developers-with-parallel-tasking
+- InfoQ, Build: https://www.infoq.com/news/2025/05/microsoft-build-2025
+- TechCrunch, SignalFire: https://techcrunch.com/?p=3012091
+- Axios, "A white-collar bloodbath": https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic ; follow-up: https://www.axios.com/2025/05/30/ai-jobs-replace-humans-ceos-amodei
+- Bloomberg, Anysphere: https://www.bloomberg.com/news/articles/2025-06-05/anysphere-hailed-as-fastest-growing-startup-ever-raises-900-million ; Crunchbase: https://news.crunchbase.com/ai/anysphere-cursor-venture-funding-thrive/ ; TechCrunch: https://techcrunch.com/?p=3015707
+- Fortune, Jassy memo: https://fortune.com/2025/06/17/amazon-jassy-gen-ai-technology-jobs-layoffs/ ; The Register: https://theregister.com/2025/06/18/amazon_ceo_warns_ai_job_cuts
+- The Decoder, Lütke and Karpathy: https://the-decoder.com/shopify-ceo-and-ex-openai-researcher-agree-that-context-engineering-beats-prompt-engineering/ ; dev.to: https://dev.to/sudarshangouda/prompt-engineering-is-slowly-becoming-context-engineering-3ije ; Zep: https://blog.getzep.com/what-is-context-engineering/
+- NBC/CNBC, majors' unemployment: https://www.nbcnewyork.com/news/business/money-report/college-majors-with-the-best-and-worst-employment-prospects-philosophy-now-outranks-finance/6267486/ ; EIG critique: https://agglomerations.eig.org/p/a-viral-chart-on-recent-graduate
+- The Register, METR: https://www.theregister.com/2025/07/11/ai_code_tools_slow_down/ ; InfoWorld: https://www.infoworld.com/article/4020931/ai-coding-tools-can-slow-down-seasoned-developers-by-19.html
+- TechCrunch, Windsurf: https://techcrunch.com/2025/07/11/windsurfs-ceo-goes-to-google-openais-acquisition-falls-apart ; The Batch: https://www.deeplearning.ai/the-batch/google-cognition-carve-up-windsurf-after-openais-failed-3b-acquisition-bid/ ; ITPro: https://www.itpro.com/software/development/openais-plan-to-acquire-ai-coding-startup-windsurf-ended-in-disaster-heres-how-the-deal-fell-apart ; Fortune: https://dc.fortune.com/2025/07/11/the-exclusivity-on-openais-3-billion-acquisition-for-coding-startup-windsfurf-has-expired/
+- Fortune, Benioff interview (2025-07-30): https://fortune.com/2025/07/30/salesforce-marc-benioff-interview-ai-agents-productivity-unemployment-future-work/ ; ITPro, Salesforce flat engineering hiring: https://www.itpro.com/business/business-strategy/marc-benioff-salesforce-software-engineering-hiring-flat-ai ; ITPro, 4,000 support cuts: https://www.itpro.com/uk/technology/artificial-intelligence/marc-benioff-says-salesforce-has-already-cut-4-000-customer-support-staff-for-ai-agents-and-workforce-productivity-hasnt-dipped
+- Fortune, GPT-5 router backlash: https://fortune.com/2025/08/12/openai-gpt-5-model-router-backlash-ai-future/ ; Tom's Hardware: https://www.tomshardware.com/tech-industry/artificial-intelligence/chatgpt-users-revolt-over-gpt-5-release-openai-battles-claims-that-the-new-models-accuracy-and-abilities-fall-short
+- Fast Company, FDE postings +800%: https://www.fastcompany.com/91435680/postings-for-this-ai-job-are-up-800 ; eWeek: https://www.eweek.com/news/openai-anthropic-cohere-ai-hiring/ ; Fortune (2026): https://www.fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
+- Lenny's Newsletter, evals: https://www.lennysnewsletter.com/p/building-eval-systems-that-improve
+- Understanding Data, six waves summary: https://understandingdata.com/posts/six-waves-of-ai-coding/
+
+**Items that need checking before quoting** (taken from training knowledge, marked [unverified] above):
+- Claude 3.5 Sonnet date (2024-06-20).
+- Devin GA and Answer.AI's evaluation.
+- o3's ARC-AGI numbers.
+- Altman's "Reflections" quote.
+- LinkedIn Jobs on the Rise 2025.
+- GPT-4.1 and GPT-4.5 details.
+- Codex CLI date.
+- Garry Tan's 95% stat.
+- Willison's vibe-coding post wording.
+- Ptacek's essay wording.
+- Gemini CLI details.
+- Philipp Schmid's post.
+- The Manus post.
+- Kiro.
+- The Replit database incident.
+- Claude Code subagents and rate limits.
+- Stack Overflow 2025 figures.
+- Lovable and Replit ARR.
+- MIT NANDA report.
+- Stanford "Canaries" figures.
+- Dohmke's quote.
+- Matt Garman's quote.
+- Meta's pay packages.
+- Benioff's "30–50%".
+- The exact Karpathy Software 3.0 phrasings ("people spirits," "decade of agents," "leash").
